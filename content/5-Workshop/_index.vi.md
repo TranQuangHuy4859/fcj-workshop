@@ -6,28 +6,23 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-
-# Đảm bảo truy cập Hybrid an toàn đến S3 bằng cách sử dụng VPC endpoint
+# Xây dựng Hệ thống Phát hiện Buồn ngủ & Mất tập trung của Tài xế (Driver Drowsiness & Distraction Detection)
 
 #### Tổng quan
 
-**AWS PrivateLink** cung cấp kết nối riêng tư đến các dịch vụ aws từ VPCs hoặc trung tâm dữ liệu (on-premise) mà không làm lộ lưu lượng truy cập ra ngoài public internet.
+Hệ thống **Driver Drowsiness & Distraction Detection** kết hợp năng lực suy luận thị giác máy tính độ trễ thấp tại thiết bị biên (**Edge Device / Local**) với hạ tầng lưu trữ, xác thực và giám sát phi máy chủ (**Serverless**) trên **AWS Cloud** (Region `ap-southeast-1` - Singapore).
 
-Trong bài lab này, chúng ta sẽ học cách tạo, cấu hình, và kiểm tra VPC endpoints để cho phép workload của bạn tiếp cận các dịch vụ AWS mà không cần đi qua Internet công cộng.
-
-Chúng ta sẽ tạo hai loại endpoints để truy cập đến Amazon S3: gateway vpc endpoint và interface vpc endpoint. Hai loại vpc endpoints này mang đến nhiều lợi ích tùy thuộc vào việc bạn truy cập đến S3 từ môi trường cloud hay từ trung tâm dữ liệu (on-premise).
-+ **Gateway** - Tạo gateway endpoint để gửi lưu lượng đến Amazon S3 hoặc DynamoDB using private IP addresses. Bạn điều hướng lưu lượng từ VPC của bạn đến gateway endpoint bằng các bảng định tuyến (route tables)
-+ **Interface** - Tạo interface endpoint để gửi lưu lượng đến các dịch vụ điểm cuối (endpoints) sử dụng Network Load Balancer để phân phối lưu lượng. Lưu lượng dành cho dịch vụ điểm cuối được resolved bằng DNS.
+Trong bài lab này, chúng ta sẽ triển khai hoàn chỉnh kiến trúc lai **Edge-to-Cloud Serverless** đảm bảo quyền riêng tư dữ liệu hình ảnh, cảnh báo âm thanh tức thì không phụ thuộc kết nối mạng và đồng bộ siêu dữ liệu sự kiện an toàn lên đám mây:
++ **FLOW 1 - Edge Device / Local (Local AI Inference & Alerting)** - Thu nhận khung hình từ Webcam qua trình duyệt, xử lý suy luận cục bộ bằng **FastAPI**, **OpenCV**, **MediaPipe Face Landmarker** và **MobileNetV3 Small** để trích xuất các đặc trưng không gian (`EAR`, `MAR`, `Head Pose`) và phân tích trạng thái tài xế theo chuỗi thời gian. Hệ thống phát cảnh báo âm thanh trực tiếp qua loa máy tính (không chờ phản hồi từ AWS), ghi log CSV cục bộ và lưu đệm siêu dữ liệu sự kiện (`event_id`) để gửi và thử lại bất đồng bộ lên Cloud.
++ **FLOW 2 - AWS Cloud (Metadata-only Cloud Synchronization & Cloud Event Management)** - Tiếp nhận và lưu trữ duy nhất siêu dữ liệu sự kiện (khung hình thô và video không bao giờ rời khỏi thiết bị biên) thông qua **Amazon API Gateway** (`POST /events`, `GET /events`), **AWS Lambda** (`Event Writer`, `Event Reader`) và **Amazon DynamoDB**. Giao diện **React Dashboard** được phân phối bảo mật qua **Amazon CloudFront** (tích hợp **Private S3 OAC**, tùy chọn **AWS WAF**) và xác thực người dùng bằng **Amazon Cognito** (`JWT`), đi kèm giám sát và quản trị qua **Amazon CloudWatch**, **AWS CloudTrail** và **AWS Budgets**.
 
 #### Nội dung
 
-1. [Tổng quan về workshop](5.1-Workshop-overview/)
-2. [Chuẩn bị](5.2-Prerequiste/)
-3. [Truy cập đến S3 từ VPC](5.3-S3-vpc/)
-4. [Truy cập đến S3 từ TTDL On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (làm thêm)](5.5-Policy/)
-6. [Dọn dẹp tài nguyên](5.6-Cleanup/)
+1. [Overview (Tổng quan về Workshop)](5.1-Overview/)
+2. [Prerequisite (Điều kiện tiên quyết: tài khoản, công cụ, quyền hạn)](5.2-Prerequisite/)
+3. [Mô tả kiến trúc chi tiết (Architecture & Data Flow)](5.3-Architecture/)
+4. [Các bước triển khai thực hành (Step-by-step Lab Guide)](5.4-Lab-guide/)
+5. [Kiểm thử & đo lường (Testing & Validation qua Logs, Metrics, Alerts)](5.5-Testing/)
+6. [Dọn dẹp tài nguyên (Clean-up)](5.6-Cleanup/)
+7. [Minh chứng sản phẩm chạy thực tế (Demo link / Video)](5.7-Demo/)
