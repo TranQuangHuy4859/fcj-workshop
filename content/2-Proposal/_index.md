@@ -119,7 +119,7 @@ Modern browsers block `navigator.mediaDevices.getUserMedia` (Webcam) on insecure
 ### 4.4. Overall Architecture Diagram
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/fcaj-architecture-diagram.jpg" alt="Target Hybrid Edge-Cloud Architecture for FCAJ Driver Drowsiness and Distraction Detection System" style="width: 95%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/33.png" alt="Target Hybrid Edge-Cloud Architecture for FCAJ Driver Drowsiness and Distraction Detection System" style="width: 95%; max-width: 1200px; border-radius: 8px;">
   <p><em>Figure 1. Target Hybrid Edge-Cloud Architecture for the FCAJ Driver Drowsiness & Distraction Detection System.</em></p>
 </div>
 
