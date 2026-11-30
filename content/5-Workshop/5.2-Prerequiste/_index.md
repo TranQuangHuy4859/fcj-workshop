@@ -34,7 +34,7 @@ git --version
 ```
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/prereq-1-cmd-tools.png" alt="Verifying Python, Node.js, npm, and Git versions in CMD" style="width: 88%; max-width: 950px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/prereq-1-cmd-tools.png" alt="Verifying Python, Node.js, npm, and Git versions in CMD" style="width: 88%; max-width: 950px; border-radius: 8px;">
   <p><em>Figure 1 - Verifying installed versions of Python, Node.js, npm, and Git on the local Edge device.</em></p>
 </div>
 
@@ -51,7 +51,7 @@ ls -la
 ```
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/prereq-2-git-clone.png" alt="Cloning the FCAJ repository and listing core directories in Git Bash" style="width: 90%; max-width: 1000px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/prereq-2-git-clone.png" alt="Cloning the FCAJ repository and listing core directories in Git Bash" style="width: 90%; max-width: 1000px; border-radius: 8px;">
   <p><em>Figure 2 - Workspace directory structure after cloning the project repository in Git Bash.</em></p>
 </div>
 
@@ -80,7 +80,7 @@ dir /s "C:\Users\MINH PHUONG\FCAJ_HANDOVER_final\models"
 ```
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/prereq-3-ai-models.png" alt="Verifying MediaPipe and MobileNetV3 model weight files in the models directory" style="width: 90%; max-width: 1000px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/prereq-3-ai-models.png" alt="Verifying MediaPipe and MobileNetV3 model weight files in the models directory" style="width: 90%; max-width: 1000px; border-radius: 8px;">
   <p><em>Figure 3 - Inspecting the pretrained MediaPipe Face Landmarker (.task) and MobileNetV3-Small (.pth) checkpoints in the models/ directory.</em></p>
 </div>
 
@@ -103,7 +103,7 @@ npm install
 ```
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/prereq-4-pip-npm-install.png" alt="Python requirements and installed dependencies for the FCAJ AI Backend" style="width: 90%; max-width: 1000px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/prereq-4-pip-npm-install.png" alt="Python requirements and installed dependencies for the FCAJ AI Backend" style="width: 90%; max-width: 1000px; border-radius: 8px;">
   <p><em>Figure 4 - Required Python AI libraries (FastAPI, PyTorch, MediaPipe, OpenCV, Uvicorn) configured for the local Edge environment.</em></p>
 </div>
 
@@ -130,7 +130,7 @@ If the commands complete without errors, the main Python backend and React front
 For **Flow 2 – AWS Serverless Cloud**, sign in to the **[AWS Management Console](https://console.aws.amazon.com/)** and switch the active region in the top-right navigation bar to **Asia Pacific (Singapore) – `ap-southeast-1`**.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/prereq-5-aws-region.png" alt="AWS Management Console configured to Asia Pacific Singapore ap-southeast-1" style="width: 92%; max-width: 1100px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/prereq-5-aws-region.png" alt="AWS Management Console configured to Asia Pacific Singapore ap-southeast-1" style="width: 92%; max-width: 1100px; border-radius: 8px;">
   <p><em>Figure 5 - Selecting the Asia Pacific (Singapore) ap-southeast-1 region in AWS Management Console for the six serverless services.</em></p>
 </div>
 
