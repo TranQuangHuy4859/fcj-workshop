@@ -67,7 +67,7 @@ Các endpoint hoàn chỉnh:
 - `GET https://o0ffwvi2v5.execute-api.ap-southeast-1.amazonaws.com/events`
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/10-api-gateway-routes.png" alt="Cấu hình Routes POST events và GET events trên Amazon API Gateway" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/10-api-gateway-routes.png" alt="Cấu hình Routes POST events và GET events trên Amazon API Gateway" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Hình 5. Cấu hình hai Route POST /events và GET /events trên HTTP API fcaj-driver-monitoring-api, lần lượt tích hợp với DriverEventWriter và DriverEventReader.</em></p>
 </div>
 
@@ -115,7 +115,7 @@ Thiết lập các thông số sau:
 Cấu hình này cho phép giao diện CloudFront và môi trường Local gửi request đến API Gateway theo các origin, method và header đã được cho phép.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/11-api-gateway-cors.png" alt="Cấu hình CORS trên Amazon API Gateway" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/11-api-gateway-cors.png" alt="Cấu hình CORS trên Amazon API Gateway" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Hình 6. Cấu hình CORS trên Amazon API Gateway để cho phép giao diện CloudFront và môi trường Local gửi request đến các endpoint của FCAJ.</em></p>
 </div>
 
@@ -161,7 +161,7 @@ Hai Log Group được sử dụng trong FCAJ:
 Thông qua các nhật ký này, có thể xác định thời gian thực thi, mức sử dụng bộ nhớ và nguyên nhân lỗi khi Lambda không xử lý được request.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/14-cloudwatch-logs.png" alt="CloudWatch Log Groups giám sát hai hàm AWS Lambda" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/14-cloudwatch-logs.png" alt="CloudWatch Log Groups giám sát hai hàm AWS Lambda" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Hình 7. Giám sát các Log Group /aws/lambda/DriverEventWriter và /aws/lambda/DriverEventReader trên Amazon CloudWatch.</em></p>
 </div>
 
