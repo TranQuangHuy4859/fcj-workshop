@@ -147,7 +147,7 @@ Where:
 - `--region ap-southeast-1`: Specifies the AWS Region.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/12-s3-static-hosting.png" alt="Production web assets stored in Amazon S3 bucket fcaj-driver-monitoring-phuong2026" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/12-s3-static-hosting.png" alt="Production web assets stored in Amazon S3 bucket fcaj-driver-monitoring-phuong2026" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Figure 11. Production web assets, including index.html and the assets directory, stored in the Amazon S3 bucket fcaj-driver-monitoring-phuong2026 in the ap-southeast-1 Region.</em></p>
 </div>
 
@@ -235,7 +235,7 @@ The application can be accessed at:
 `https://di8pw2yp8likv.cloudfront.net`
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/13-cloudfront-distribution.png" alt="Amazon CloudFront Distribution E1KN2MX5SSCDN2 delivering the FCAJ application over HTTPS" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/13-cloudfront-distribution.png" alt="Amazon CloudFront Distribution E1KN2MX5SSCDN2 delivering the FCAJ application over HTTPS" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Figure 12. Amazon CloudFront Distribution E1KN2MX5SSCDN2 in Enabled status, delivering the FCAJ application through the HTTPS domain di8pw2yp8likv.cloudfront.net.</em></p>
 </div>
 
