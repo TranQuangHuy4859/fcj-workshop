@@ -10,7 +10,7 @@ In an AI-powered driver monitoring system that combines Edge Computing and Cloud
 This section summarizes the **Security Policies**, **Privacy-by-Design Principles**, and **Governance Mechanisms** applied across both **Flow 1 (Local Edge AI)** and **Flow 2 (AWS Serverless Cloud)**.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/anh15_security.png" alt="FCAJ security policies, privacy protection and AWS system governance" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/anh15_security.png" alt="FCAJ security policies, privacy protection and AWS system governance" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Figure 13. Security, privacy protection, and governance mechanisms applied to the FCAJ system.</em></p>
 </div>
 
