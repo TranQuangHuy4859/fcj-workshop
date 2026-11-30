@@ -34,7 +34,7 @@ git --version
 ```
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/prereq-1-cmd-tools.png" alt="Kiểm tra phiên bản Python, Node.js, npm và Git trên CMD" style="width: 88%; max-width: 950px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/prereq-1-cmd-tools.png" alt="Kiểm tra phiên bản Python, Node.js, npm và Git trên CMD" style="width: 88%; max-width: 950px; border-radius: 8px;">
   <p><em>Hình 1 - Kiểm tra phiên bản Python, Node.js, npm và Git đã được cài đặt trên Edge Device.</em></p>
 </div>
 
@@ -51,7 +51,7 @@ ls -la
 ```
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/prereq-2-git-clone.png" alt="Clone FCAJ Repository và hiển thị các thư mục chính trong Git Bash" style="width: 90%; max-width: 1000px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/prereq-2-git-clone.png" alt="Clone FCAJ Repository và hiển thị các thư mục chính trong Git Bash" style="width: 90%; max-width: 1000px; border-radius: 8px;">
   <p><em>Hình 2 - Cấu trúc thư mục làm việc sau khi clone Project Repository bằng Git Bash.</em></p>
 </div>
 
@@ -80,7 +80,7 @@ dir /s "C:\Users\MINH PHUONG\FCAJ_HANDOVER_final\models"
 ```
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/prereq-3-ai-models.png" alt="Kiểm tra các file trọng số MediaPipe và MobileNetV3 trong thư mục models" style="width: 90%; max-width: 1000px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/prereq-3-ai-models.png" alt="Kiểm tra các file trọng số MediaPipe và MobileNetV3 trong thư mục models" style="width: 90%; max-width: 1000px; border-radius: 8px;">
   <p><em>Hình 3 - Kiểm tra hai checkpoint MediaPipe Face Landmarker (.task) và MobileNetV3-Small (.pth) trong thư mục models/.</em></p>
 </div>
 
@@ -103,7 +103,7 @@ npm install
 ```
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/prereq-4-pip-npm-install.png" alt="Cài đặt Python requirements và dependencies cho FCAJ AI Backend" style="width: 90%; max-width: 1000px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/prereq-4-pip-npm-install.png" alt="Cài đặt Python requirements và dependencies cho FCAJ AI Backend" style="width: 90%; max-width: 1000px; border-radius: 8px;">
   <p><em>Hình 4 - Cài đặt các thư viện Python cần thiết (FastAPI, PyTorch, MediaPipe, OpenCV, Uvicorn) cho môi trường Local Edge.</em></p>
 </div>
 
@@ -130,7 +130,7 @@ Nếu các lệnh chạy hoàn tất mà không xuất hiện lỗi, những dep
 Đối với **Flow 2 – AWS Serverless Cloud**, đăng nhập vào **[AWS Management Console](https://console.aws.amazon.com/)** và chuyển Region đang sử dụng tại thanh điều hướng góc trên bên phải sang **Asia Pacific (Singapore) – `ap-southeast-1`**.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/prereq-5-aws-region.png" alt="AWS Management Console được cấu hình tại Region Singapore ap-southeast-1" style="width: 92%; max-width: 1100px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/prereq-5-aws-region.png" alt="AWS Management Console được cấu hình tại Region Singapore ap-southeast-1" style="width: 92%; max-width: 1100px; border-radius: 8px;">
   <p><em>Hình 5 - Lựa chọn Region Asia Pacific (Singapore) ap-southeast-1 trên AWS Management Console để triển khai sáu dịch vụ Serverless.</em></p>
 </div>
 
