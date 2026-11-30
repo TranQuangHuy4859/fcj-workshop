@@ -13,7 +13,7 @@ Sau khi hoàn thành việc tạo bảng DynamoDB `DriverMonitoringEvents`, bư�
 2. **`DriverEventReader` (`GET /events`):** Truy vấn các sự kiện từ bảng `DriverMonitoringEvents`, chuẩn hóa dữ liệu để trả về cho React Dashboard và hỗ trợ lọc theo `driver_id` hoặc giới hạn số lượng bản ghi thông qua tham số `limit` (tối đa 5000 bản ghi).
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/08-aws-lambda-functions.png" alt="Danh sách hai hàm AWS Lambda DriverEventWriter và DriverEventReader" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/08-aws-lambda-functions.png" alt="Danh sách hai hàm AWS Lambda DriverEventWriter và DriverEventReader" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Hình 3. Hai hàm AWS Lambda DriverEventWriter và DriverEventReader sử dụng runtime Python 3.12 tại Region ap-southeast-1.</em></p>
 </div>
 
@@ -330,7 +330,7 @@ Nếu không khai báo biến môi trường `TABLE_NAME`, mã nguồn sẽ sử
 - Xác nhận Role có quyền truy cập bảng DynamoDB và ghi log vào CloudWatch Logs theo đúng chức năng của hàm.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/09-lambda-code-iam-role.png" alt="Mã nguồn AWS Lambda và cấu hình IAM Execution Role" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/09-lambda-code-iam-role.png" alt="Mã nguồn AWS Lambda và cấu hình IAM Execution Role" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Hình 4. Mã nguồn Python 3.12 của AWS Lambda tương tác với bảng DynamoDB DriverMonitoringEvents và cấu hình IAM Execution Role trên AWS Console.</em></p>
 </div>
 
