@@ -147,7 +147,7 @@ Trong đó:
 - `--region ap-southeast-1`: Chỉ định AWS Region.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/12-s3-static-hosting.png" alt="Các production web assets được lưu trữ trong Amazon S3 bucket fcaj-driver-monitoring-phuong2026" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/12-s3-static-hosting.png" alt="Các production web assets được lưu trữ trong Amazon S3 bucket fcaj-driver-monitoring-phuong2026" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Hình 11. Các tài nguyên production của ứng dụng, bao gồm index.html và thư mục assets, được lưu trữ trong Amazon S3 bucket fcaj-driver-monitoring-phuong2026 tại Region ap-southeast-1.</em></p>
 </div>
 
@@ -235,7 +235,7 @@ Thông tin Distribution được sử dụng trong FCAJ:
 `https://di8pw2yp8likv.cloudfront.net`
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/13-cloudfront-distribution.png" alt="Amazon CloudFront Distribution E1KN2MX5SSCDN2 phân phối ứng dụng FCAJ qua HTTPS" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/13-cloudfront-distribution.png" alt="Amazon CloudFront Distribution E1KN2MX5SSCDN2 phân phối ứng dụng FCAJ qua HTTPS" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Hình 12. Amazon CloudFront Distribution E1KN2MX5SSCDN2 ở trạng thái Enabled, phân phối ứng dụng FCAJ thông qua domain HTTPS di8pw2yp8likv.cloudfront.net.</em></p>
 </div>
 
