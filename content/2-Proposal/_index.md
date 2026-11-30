@@ -1,44 +1,44 @@
 ---
 title: "Proposal"
-date: 2026-11-10
+date: 2026-11-16
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
 
 # Driver Drowsiness & Distraction Detection
-## A Driver Drowsiness and Distraction Detection System Combining Edge AI and AWS Serverless
+## Real-Time Driver Drowsiness and Distraction Detection System Combining Edge AI and AWS Serverless
 
-### 1. Problem & Solution Overview
+### 1. Problem Statement & Solution Overview
 
-**Driver Drowsiness & Distraction Detection** is a monitoring system designed for early detection of driver drowsiness or distraction during driving by combining **Computer Vision** with **AWS Cloud**, aiming to improve road safety awareness and reduce potential accident risks.
+**Driver Drowsiness & Distraction Detection** is a monitoring system designed to detect early signs of driver drowsiness or distraction while driving using **Computer Vision** combined with **AWS Cloud** (deployed in the **`ap-southeast-1` – Singapore** Region), aiming to raise road safety awareness and reduce potential accident risks.
 
-Instead of continuously streaming raw video to the cloud for processing, the system adopts a hybrid **Edge AI + AWS Serverless** architecture:
-* **At the Edge Device:** Facial video frames captured from a webcam are processed locally using **OpenCV** and **MediaPipe Face Mesh** to extract behavioral features and analyze states over time. Raw video is never transmitted outside the device.
-* **On the AWS Cloud Platform:** Only **metadata** of anomalous events is sent to AWS via **Amazon API Gateway** and **AWS Lambda** for validation, deduplication, storage in **Amazon DynamoDB**, and historical visualization on a Dashboard (**Amazon S3 + CloudFront**) secured by **Amazon Cognito**.
+Instead of continuously streaming raw video to the cloud for processing, the system adopts a **Hybrid Edge AI + AWS Serverless** architecture with two decoupled processing flows:
+* **At the Edge (Flow 1 – Edge Device / Local):** Facial video frames captured from the webcam (`640×480`) are processed locally in real time via **FastAPI Local Backend**, **OpenCV**, **MediaPipe Face Landmarker (478 landmarks)**, and **MobileNetV3-Small** to extract behavioral features, perform spatiotemporal state analysis, and trigger instant Vietnamese voice alerts through the device speaker. Raw video is never transmitted outside the local device.
+* **On AWS Cloud (Flow 2 – AWS Serverless):** Only lightweight JSON **metadata** of detected anomaly events (`event_id`, `driver_id`, `event_type`, `severity`, `edge_intervention`, `ear`, `mar`, `timestamp`) is sent to AWS via **Amazon API Gateway (HTTP API)** and **AWS Lambda** for validation, deduplication using **Conditional `PutItem`**, storage in **Amazon DynamoDB**, and visualization on a Web Dashboard (**Amazon S3 + CloudFront OAC**) secured by **Amazon Cognito**.
 
 ---
 
 ### 2. Objectives & Scope
 
 **Project Objectives**
-* Build an on-device computer vision pipeline at the edge to extract facial state metrics including **EAR** (*Eye Aspect Ratio*), **MAR** (*Mouth Aspect Ratio*), **Head Pose**, and experimental **Gaze Direction**.
-* Apply time-series analysis (**Temporal Analysis**) to accurately identify signs of drowsiness or distraction while minimizing false positives.
-* Deploy a lightweight, secure, and cost-optimized **AWS Serverless** backend infrastructure to ingest, store, and query event history.
-* Ensure continuous system reliability even during internet outages through a **Local Event Buffer** and automatic **Retry** mechanism.
+* Build an on-device Computer Vision pipeline at the edge to extract facial metrics including **EAR** (*Eye Aspect Ratio*), **MAR** (*Mouth Aspect Ratio*), eye-region classification via **MobileNetV3-Small** (`Open`, `Half-Open`, `Closed`), **Head Pose** estimation (`Pitch`, `Yaw`, `Roll` calibrated over 25 frames), and experimental **Gaze Direction** tracking.
+* Implement a spatiotemporal state analyzer (**`DriverStateEngine`**) based on sliding windows and rule-based logic to accurately classify 5 driver states, minimize false alarms, and deliver 3-level local Vietnamese voice alerts.
+* Deploy a lightweight, secure, and cost-optimized **AWS Serverless** backend (`$2.60/month`) to ingest, deduplicate, store, and query event history.
+* Ensure uninterrupted system operation during Internet outages through local CSV feature logging, local event caching (**Local Event Buffer**), and automated retries (**Background Retry Worker** running every 5 seconds).
 
 **Project Scope**
-* **Edge AI Processing:** Capture webcam frames, detect 478 facial landmarks, extract behavioral features, and classify states using a rule-based engine combined with CSV analysis. The **Gaze Direction** component remains experimental and requires further evaluation before being used as a primary detection criterion.
-* **AWS Cloud Infrastructure:** Implement a complete Serverless stack comprising **API Gateway (HTTP API)**, **AWS Lambda** (Event Writer & Event Reader), **Amazon DynamoDB**, **Amazon Cognito**, **Amazon S3 (private)**, **Amazon CloudFront (OAC)**, **Amazon CloudWatch**, **AWS IAM**, **AWS CloudTrail**, and **AWS Budgets** (along with **AWS WAF** as an optional edge-protection layer).
-* **Testing & Evaluation:** Evaluate detection accuracy across varying lighting conditions and camera angles, and verify data synchronization resilience during network disconnection and recovery.
+* **Edge AI Processing:** Capture frames via webcam (`640×480`), detect 478 facial landmarks, extract 34 feature metrics, and analyze driver states over time. The **Gaze Direction** component (utilizing iris landmarks `468–477`) is implemented in an experimental research branch and requires further evaluation before being promoted to an official detection criterion.
+* **AWS Cloud Infrastructure:** Deploy a complete Serverless stack in the **`ap-southeast-1` (Singapore)** Region comprising **Amazon API Gateway (HTTP API)**, **AWS Lambda** (`DriverEventWriter` & `DriverEventReader`), **Amazon DynamoDB** (`DriverMonitoringEvents`), **Amazon Cognito**, **Amazon S3 (private)**, **Amazon CloudFront (OAC)**, **Amazon CloudWatch**, **AWS IAM**, **AWS CloudTrail**, and **AWS Budgets** (with **AWS WAF** as an *Optional* perimeter protection layer).
+* **Testing & Evaluation:** Evaluate detection accuracy across varying lighting conditions and camera angles, and verify data synchronization reliability during network disconnection and recovery.
 
 ---
 
-### 3. Problems to Solve
+### 3. Challenges to Address
 
-* **Delayed recognition of drowsiness and distraction cues:** Behavioral signs such as prolonged eye closure, frequent yawning, head posture shifts, or gaze deviation occur rapidly, making it difficult for drivers to self-monitor without continuous automated tracking.
-* **Limitations of centralized cloud video processing:** Streaming real-time video to the cloud demands high network bandwidth, increases response latency, drives up infrastructure costs, and introduces privacy risks regarding driver footage.
-* **Data loss or duplication under unstable network conditions:** Devices operating inside moving vehicles frequently experience intermittent connectivity. Without local buffering and unique event identification, alert records can be lost or duplicated upon retransmission.
+* **Difficulty in Timely Detection of Drowsiness and Distraction:** Behavioral cues such as prolonged eye closure, frequent yawning, head posture shifts, or gaze deviation occur rapidly, making it difficult for drivers to self-monitor without continuous automated assistance.
+* **Limitations of Centralized Cloud Video Processing:** Streaming real-time video to the cloud demands substantial network bandwidth, introduces response latency in safety-critical scenarios requiring instant alerts, incurs high infrastructure costs, and raises significant driver privacy concerns.
+* **Data Loss or Duplication Under Unstable Network Conditions:** Devices operating inside moving vehicles frequently experience intermittent connectivity. Without local buffering and unique event identification, alert records risk being lost or duplicated during retry attempts.
 
 ---
 
@@ -46,28 +46,28 @@ Instead of continuously streaming raw video to the cloud for processing, the sys
 
 ![Driver Drowsiness & Distraction Detection Architecture](/fcj-workshop-template/images/33.png)
 
-#### 10-Stage System Processing Flow
+#### 10-Stage End-to-End System Workflow
 
-1. **Data Acquisition:** A webcam captures the driver's facial frames and feeds them directly into the local Edge processor (no video is uploaded to AWS).
-2. **Edge AI Processing:** **OpenCV** combined with **MediaPipe Face Mesh** (478 landmarks) extracts **EAR**, **MAR**, **Head Pose**, and experimental **Gaze Direction** metrics.
-3. **State Analysis:** Extracted features pass through **Temporal Analysis** (using CSV analysis and rule-based candidates) to evaluate drowsiness or distraction states over time.
-4. **Local Event Buffering:** Upon detecting an event, the system generates a unique `event_id` and stores the metadata in the **Local Event Buffer**. A **Retry** mechanism automatically resends unsynced events if network connectivity drops.
-5. **Cloud Ingestion:** The device transmits the event metadata payload via **HTTPS POST** to **Amazon API Gateway (HTTP API)**.
-6. **Event Validation & Persistence:** API Gateway routes the request to the **AWS Lambda Event Writer** function to validate the payload. Lambda then executes a **Conditional `PutItem`** operation in **Amazon DynamoDB** keyed by `event_id` to prevent duplicate entries.
-7. **Authentication & Authorization:** The Dashboard uses **Amazon Cognito** to handle user sign-up, sign-in, and **JWT** issuance. **API Gateway** uses a **JWT Authorizer** to verify access permissions on incoming requests.
-8. **History Querying:** When a user views event history on the Dashboard, the authenticated request passes through API Gateway to the **AWS Lambda Event Reader** function to query records from DynamoDB.
-9. **Dashboard Delivery:** The frontend application is hosted on a private **Amazon S3** bucket and delivered globally via **Amazon CloudFront** configured with **Origin Access Control (OAC)**.
-10. **System Monitoring:** **Amazon CloudWatch** collects API access logs, Lambda logs, error rates, execution durations, and DynamoDB metrics for operational observability and anomaly alerting.
+1. **Edge Data Acquisition:** The webcam captures real-time facial video through the browser (`WebRTC getUserMedia`, `640×480` resolution) and sends local JPEG frames (~5 FPS) to the **FastAPI Local Backend** (with an in-browser WebAssembly fallback mode). Raw video is never transmitted to AWS.
+2. **Edge AI Inference:** **OpenCV**, **MediaPipe Face Landmarker (478 landmarks)**, **MobileNetV3-Small** (classifying eye-region crops as `Open`, `Half-Open`, or `Closed`), and **Head Pose Estimation** (25-frame neutral posture calibration) extract **EAR**, **MAR**, head rotation angles (`Pitch`, `Yaw`, `Roll`), and experimental **Gaze Direction**.
+3. **Spatiotemporal State Analysis (`DriverStateEngine`):** Extracted spatial features are fed into a sliding-window, rule-based temporal engine to classify 5 states (`NORMAL`, `DROWSY_CANDIDATE`, `DISTRACTION_CANDIDATE`, `YAWNING_CANDIDATE`, `UNKNOWN`) using duration thresholds and hysteresis logic.
+4. **Instant Local Alerting & On-Device Storage:** The system executes 3 parallel branches: playing 3-level Vietnamese voice alerts through the local speaker; logging 34 per-frame metrics to CSV files for analysis; and storing event metadata with a unique `event_id` in the **Local Event Buffer** (`data/driver_events.json`), automatically retrying unsynced records every 5 seconds via the **Background Retry Worker** during network outages.
+5. **Cloud Metadata Transmission:** The edge device sends JSON metadata payloads over **HTTPS `POST /events`** to **Amazon API Gateway (HTTP API)** in `ap-southeast-1`.
+6. **Event Validation & Deduplicated Persistence:** API Gateway routes requests to **AWS Lambda (`DriverEventWriter`)** to validate payload integrity, then executes a **Conditional `PutItem`** into **Amazon DynamoDB (`DriverMonitoringEvents`)** keyed on `event_id` to prevent duplicate entries upon retries.
+7. **Authentication & Authorization:** The Web Dashboard uses **Amazon Cognito User Pool** for user registration, sign-in, and **JWT** issuance, while **API Gateway** enforces access control via a **JWT Authorizer**.
+8. **Event History Querying:** When users view historical events on the Dashboard, the client sends **`GET /events`** through API Gateway to **AWS Lambda (`DriverEventReader`)** to query DynamoDB by `driver_id`.
+9. **Dashboard Delivery:** The static Frontend (**React + Vite**) is hosted in a private **Amazon S3** bucket and delivered globally through **Amazon CloudFront** using **Origin Access Control (OAC)**.
+10. **System Monitoring & Governance:** **Amazon CloudWatch** collects API access logs, Lambda logs, errors, duration, and DynamoDB metrics for operational alerting; **AWS IAM** enforces least-privilege permissions; **AWS CloudTrail** audits account API activity; and **AWS Budgets** monitors operational spend.
 
 #### Summary of AWS Services Used
 
 | Functional Group | AWS Services | Role in Architecture |
 | --- | --- | --- |
-| **API Ingestion & Compute** | Amazon API Gateway (HTTP API), AWS Lambda | Ingests events from the Edge Device, enforces JWT authorization, and executes write/read logic (`Event Writer` & `Event Reader`). |
-| **Data Storage** | Amazon DynamoDB | Stores event metadata centrally and guarantees idempotency via Conditional `PutItem` on `event_id`. |
-| **Frontend & Content Delivery** | Amazon S3 (private), Amazon CloudFront (OAC) | Securely hosts static web assets and delivers the Dashboard UI over HTTPS. |
-| **Authentication & Security** | Amazon Cognito, AWS IAM, AWS WAF *(Optional)* | Manages user accounts and JWT tokens, enforces least-privilege service permissions, and protects the API perimeter. |
-| **Monitoring & Cost Control** | Amazon CloudWatch, AWS CloudTrail, AWS Budgets | Collects logs and metrics, audits account API activity, and triggers alerts on spending thresholds. |
+| **API Ingestion & Compute** | Amazon API Gateway (HTTP API), AWS Lambda | Ingests `POST/GET /events` from Edge Devices and the Dashboard, validates JWT tokens, and executes write/read logic (`DriverEventWriter` & `DriverEventReader`). |
+| **Data Storage** | Amazon DynamoDB | Centrally stores event metadata in the `DriverMonitoringEvents` table, enforcing uniqueness via Conditional `PutItem` on `event_id`. |
+| **Frontend & Content Delivery** | Amazon S3 (private), Amazon CloudFront (OAC) | Securely hosts static React + Vite web assets and delivers the Dashboard over HTTPS. |
+| **Authentication & Security** | Amazon Cognito, AWS IAM, AWS WAF *(Optional)* | Manages user authentication/JWT issuance, enforces least-privilege service permissions, and provides optional perimeter API protection. |
+| **Monitoring & Cost Management** | Amazon CloudWatch, AWS CloudTrail, AWS Budgets | Collects logs, metrics, and alarms; audits account activity; and enforces operational budget thresholds. |
 
 ---
 
@@ -75,34 +75,41 @@ Instead of continuously streaming raw video to the cloud for processing, the sys
 
 The project execution roadmap aligns with the 11-week internship schedule (**September 21, 2026 – November 30, 2026**):
 
-* **Phase 1 – AWS Foundations & Core Edge Pipeline (Weeks 1 – 8 | Sep 21, 2026 – Nov 13, 2026):**
-  * Gain hands-on proficiency in core AWS services (VPC, EC2, S3, DynamoDB, IAM, CloudWatch) and Serverless design patterns.
-  * Build the initial Edge processing pipeline using a webcam, OpenCV, MediaPipe Face Mesh (extracting EAR, MAR, Head Pose, and Gaze), and rule-based Temporal Analysis.
+* **Phase 1 – AWS Fundamentals & Core Edge Pipeline (Weeks 1 – 8 | Sep 21, 2026 – Nov 13, 2026):**
+  * Build hands-on proficiency in core AWS services (VPC, EC2, S3, DynamoDB, IAM, CloudWatch) and Serverless patterns.
+  * Develop the initial Edge AI pipeline using webcam input, OpenCV, MediaPipe Face Landmarker (478 landmarks), MobileNetV3-Small (extracting EAR, MAR, Head Pose, and Gaze), and the `DriverStateEngine` spatiotemporal analyzer.
 * **Phase 2 – Architecture Design & Proposal Finalization (Week 9 | Nov 16, 2026 – Nov 20, 2026):**
-  * Finalize the scope of **Driver Drowsiness & Distraction Detection** around the Edge AI + AWS Serverless model.
-  * Complete the 10-step architecture diagram, design authentication/data flows, and estimate operational costs via AWS Pricing Calculator.
-* **Phase 3 – AWS Cloud Deployment, Edge Refinement & Testing (Week 10 | Nov 23, 2026 – Nov 27, 2026):**
-  * Deploy the full AWS Serverless stack: DynamoDB, Cognito, Lambda (Writer/Reader), API Gateway, S3 (private), CloudFront (OAC), CloudWatch, IAM, CloudTrail, and AWS Budgets.
-  * Implement the **Local Event Buffer & Retry** mechanism, fine-tune **Temporal Analysis**, and evaluate the stability of **Gaze Direction**.
-  * Test detection accuracy across different lighting environments and camera angles, and validate offline-to-online data synchronization.
-* **Phase 4 – Documentation & Final Project Demo (Week 11 | Nov 30, 2026):**
-  * Finalize project documentation on the Hugo worklog site (GitHub Pages), conduct a live end-to-end demo from Edge to Cloud, and clean up AWS resources upon completion.
+  * Finalize the **Driver Drowsiness & Distraction Detection** project scope using a Hybrid Edge AI + AWS Serverless approach.
+  * Complete the 10-stage architecture diagram, design authentication/data flows, and estimate infrastructure costs via the AWS Pricing Calculator (`$2.60/month`).
+* **Phase 3 – AWS Deployment, Edge Refinement & Testing (Week 10 | Nov 23, 2026 – Nov 27, 2026):**
+  * Deploy the complete Serverless stack in AWS Region `ap-southeast-1`: DynamoDB, Cognito, Lambda (`DriverEventWriter` & `DriverEventReader`), API Gateway, S3 (private), CloudFront (OAC), CloudWatch, IAM, CloudTrail, and AWS Budgets.
+  * Refine the **Local Event Buffer & Retry (5-second interval)** mechanism, tune **`DriverStateEngine`** thresholds, and evaluate the stability of the experimental **Gaze Direction** branch.
+  * Conduct accuracy testing across diverse lighting conditions and camera angles, and validate offline-to-online data synchronization.
+* **Phase 4 – Final Documentation & Live Demo (Week 11 | Nov 30, 2026):**
+  * Complete project documentation on the Hugo workshop site (GitHub Pages), deliver a live end-to-end demo from Edge to Cloud, and clean up AWS resources upon completion.
 
 ---
 
 ### 6. Budget & Cost Estimation
 
-The system leverages an **AWS Serverless** architecture following a **Pay-as-you-go** pricing model to minimize operational expenses during development and low-traffic testing, paired with **AWS Budgets** for proactive spend monitoring and alerts.
+The system leverages 100% **AWS Serverless** services under a **Pay-as-you-go** pricing model in the **Asia Pacific (Singapore) (`ap-southeast-1`)** Region. Based on the **AWS Pricing Calculator** estimate:
 
-| Component / Service | Estimated Scale / Configuration | Pricing Model & Cost Optimization |
-| --- | --- | --- |
-| **Edge Device (Webcam & Host Machine)** | Local AI inference via OpenCV + MediaPipe | Utilizes existing local hardware; eliminates cloud GPU/EC2 video processing costs. |
-| **Amazon API Gateway (HTTP API)** | Ingests event metadata payloads and serves Dashboard queries | Uses HTTP API (more cost-effective than REST API), billed per actual request count. |
-| **AWS Lambda** | 2 functions (`Event Writer` & `Event Reader`) with lightweight memory | Billed per invocation and execution duration (ms); covered largely by the AWS Free Tier. |
-| **Amazon DynamoDB** | 1 table storing compact event metadata records | On-Demand capacity / Free Tier, scaling read/write costs strictly with actual traffic. |
-| **Amazon Cognito** | Handles sign-up, sign-in, and JWT issuance for Dashboard users | Free for low Monthly Active Users (MAU) under Cognito's free tier allowance. |
-| **Amazon S3 & CloudFront** | Hosts private static Dashboard assets and serves via CDN | Minimal static file footprint results in negligible storage and data transfer charges. |
-| **CloudWatch, CloudTrail, IAM & Budgets** | Basic log retention, access governance, and budget alerts | IAM is free; configured with concise CloudWatch log retention and early AWS Budgets alerts. |
+* **Upfront Cost:** `$0.00 USD`
+* **Monthly Cost:** `$2.60 USD`
+* **Total First 12 Months Cost:** `$31.20 USD`
+
+| AWS Service | Description & Estimated Configuration | Upfront (USD) | Monthly (USD) | First 12 Months (USD) |
+| --- | --- | :---: | :---: | :---: |
+| **Amazon CloudFront** | Web Dashboard distribution: Data transfer out to internet `5 GB/month`, Data transfer out to origin `0 GB/month`, `100,000` HTTPS requests/month. | `$0.00` | `$1.1500` | `$13.80` |
+| **Amazon CloudWatch** | *Driver Detection - Monitoring and Logging*: Standard Logs ingested `1 GB`, Expected Logs scanned `1 GB`, `3` Standard Resolution Alarm Metrics, `70` mobile OTEL events/spans per visit (sampling rate `1`). | `$0.00` | `$1.0115` | `$12.14` |
+| **Amazon DynamoDB** | *Driver Detection - Event Metadata Table*: On-demand capacity, `Standard` table class, `1 KB` average item size, `1 GB` data storage. | `$0.00` | `$0.3100` | `$3.72` |
+| **Amazon API Gateway** | *Driver Detection - HTTP API*: `1 KB` average request size, estimated `42` requests/month, no cache enabled. | `$0.00` | `$0.0525` | `$0.63` |
+| **AWS Lambda** | *Driver Detection - Event Writer and Reader*: `x86` architecture, `512 MB` ephemeral storage, `Buffered` invoke mode, `42,000` requests/month. | `$0.00` | `$0.0500` | `$0.60` |
+| **Amazon S3** | *Driver Detection - React Dashboard Storage*: S3 Standard storage `1 GB/month`, `100` PUT/COPY/POST/LIST requests, `10,000` GET/SELECT requests. | `$0.00` | `$0.0300` | `$0.36` |
+| **Amazon Cognito** | *Driver Detection - Dashboard Authentication*: `20` monthly active users (MAU), Advanced security features disabled. | `$0.00` | `$0.0000` | `$0.00` |
+| **Total (Summary)** | **Total estimated cost from AWS Pricing Calculator** | **`$0.00`** | **`$2.60`** | **`$31.20`** |
+
+Additionally, because AI inference executes directly on the user's existing edge hardware, no cloud GPU or EC2 compute costs are incurred. The architecture integrates **AWS Budgets** for automated spend alerts and designates **AWS WAF** as *Optional* to optimize costs during the evaluation phase.
 
 ---
 
@@ -110,8 +117,8 @@ The system leverages an **AWS Serverless** architecture following a **Pay-as-you
 
 | Potential Risk | Impact | Likelihood | Mitigation & Recovery Strategy |
 | --- | --- | --- | --- |
-| **Loss or instability of internet connectivity in vehicles** | High | Medium | Decouple real-time AI inference onto the Edge Device so local alerts operate offline. Implement a **Local Event Buffer** with an automatic **Retry** loop to sync queued events once connectivity returns. |
-| **Duplicate event records during Retry transmissions** | Medium | Medium | Assign a unique `event_id` to every detected event at the Edge and enforce a **Conditional `PutItem`** check in Amazon DynamoDB within the Lambda Event Writer to reject duplicate writes. |
-| **Detection inaccuracy under poor lighting or varied camera angles** | High | Medium | Combine multiple behavioral signals (EAR, MAR, Head Pose) through **Temporal Analysis** rather than single-frame thresholds; test across diverse lighting/angle conditions and isolate **Gaze Direction** as an experimental feature prior to full adoption. |
-| **Video privacy exposure and unauthorized Cloud access** | High | Low | Never transmit raw video to the cloud (metadata only); enforce least-privilege access via **IAM**, authenticate users with **Cognito JWT**, and block direct bucket access using **CloudFront OAC**. |
-| **Unexpected AWS Cloud cost overruns** | Medium | Low | Adopt a pure Serverless pay-per-use architecture, configure automated spending thresholds via **AWS Budgets**, and regularly audit usage in **CloudWatch / Cost Explorer**. |
+| **Intermittent or Lost Internet Connectivity in Vehicles** | High | Medium | Fully decouple on-device AI inference so local Vietnamese voice alerts operate independently of network availability. Integrate a **Local Event Buffer** with a **Background Retry Worker** (5-second cycle) to automatically synchronize pending events once connectivity is restored. |
+| **Duplicate Event Records During Retry Attempts** | Medium | Medium | Generate a unique `event_id` per event at the edge and execute a **Conditional `PutItem`** in Amazon DynamoDB via the `DriverEventWriter` Lambda function to reject duplicate writes. |
+| **Detection Accuracy Degradation in Low Light or Off-Axis Camera Angles** | High | Medium | Combine multiple facial indicators (`EAR`, `MAR`, `MobileNetV3-Small` eye classification, and 25-frame calibrated `Head Pose`) within **`DriverStateEngine`** using duration and hysteresis thresholds; isolate **Gaze Direction** in an experimental branch for thorough validation prior to production adoption. |
+| **Video Privacy Exposure and Cloud Access Security Risks** | High | Low | Never transmit raw video to the cloud (only JSON event metadata is sent); enforce least-privilege access via **AWS IAM**, authenticate dashboard users with **Amazon Cognito JWT**, and restrict direct S3 bucket access via **Amazon CloudFront OAC**. |
+| **Unexpected Cloud Cost Overruns** | Medium | Low | Adopt a pure Serverless pay-per-use architecture (`$2.60/month` estimated via AWS Pricing Calculator), configure automated threshold alerts in **AWS Budgets**, and monitor usage via **Amazon CloudWatch**. |
