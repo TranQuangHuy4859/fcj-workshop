@@ -75,7 +75,7 @@ On-demand capacity is suitable for FCAJ because the frequency of generated monit
 Once the status becomes Active, the `DriverMonitoringEvents` table is ready to receive and store event data from the Cloud components of the system.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/06-dynamodb-table-overview.png" alt="Amazon DynamoDB DriverMonitoringEvents table overview" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/06-dynamodb-table-overview.png" alt="Amazon DynamoDB DriverMonitoringEvents table overview" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Figure 1. Overview of the DriverMonitoringEvents table in Amazon DynamoDB, showing the driver_id Partition Key, timestamp Sort Key, and Active status in the ap-southeast-1 Region.</em></p>
 </div>
 
@@ -169,7 +169,7 @@ After the query completes successfully, inspect the **Items returned** section t
 - `edge_intervention` indicates the warning action performed by the Edge device.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/07-dynamodb-event-records.png" alt="Driver monitoring event records in Amazon DynamoDB" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/07-dynamodb-event-records.png" alt="Driver monitoring event records in Amazon DynamoDB" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Figure 2. Driver monitoring event records displayed in the Explore table items interface of Amazon DynamoDB.</em></p>
 </div>
 
