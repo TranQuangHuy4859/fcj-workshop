@@ -13,7 +13,7 @@ To follow the principles of **Separation of Concerns** and **Least Privilege** i
 2. **`DriverEventReader` (`GET /events`):** Retrieves events from the `DriverMonitoringEvents` table, prepares the data for the React Dashboard, and supports filtering by `driver_id` or limiting the number of returned records through the `limit` parameter (up to 5000 records).
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/08-aws-lambda-functions.png" alt="AWS Lambda DriverEventWriter and DriverEventReader functions" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/08-aws-lambda-functions.png" alt="AWS Lambda DriverEventWriter and DriverEventReader functions" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Figure 3. The two AWS Lambda functions, DriverEventWriter and DriverEventReader, running on Python 3.12 in the ap-southeast-1 Region.</em></p>
 </div>
 
@@ -330,7 +330,7 @@ If the `TABLE_NAME` environment variable is not configured, the source code uses
 - Verify that the Role has the required permissions to access DynamoDB and write logs to CloudWatch Logs according to the function's responsibilities.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/09-lambda-code-iam-role.png" alt="AWS Lambda source code and IAM Execution Role configuration" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/09-lambda-code-iam-role.png" alt="AWS Lambda source code and IAM Execution Role configuration" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Figure 4. Python 3.12 AWS Lambda source code interacting with the DriverMonitoringEvents DynamoDB table and IAM Execution Role configuration in the AWS Console.</em></p>
 </div>
 
