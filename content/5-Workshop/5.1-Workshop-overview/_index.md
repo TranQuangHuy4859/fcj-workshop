@@ -22,7 +22,7 @@ This separation reduces alert latency, protects user privacy, and minimizes the 
 ## 1. Overall System Architecture
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/fcaj-architecture-diagram.jpg" alt="FCAJ Architecture Diagram" style="width: 90%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/fcaj-architecture-diagram.jpg" alt="FCAJ Architecture Diagram" style="width: 90%; max-width: 1200px; border-radius: 8px;">
   <p><em>Figure 1 - Overall Hybrid Edge-Cloud Architecture of the Driver Drowsiness & Distraction Detection System.</em></p>
 </div>
 
