@@ -75,7 +75,7 @@ Chế độ On-demand phù hợp với FCAJ vì tần suất phát sinh sự ki�
 Sau khi trạng thái chuyển sang Active, bảng `DriverMonitoringEvents` đã sẵn sàng để tiếp nhận và lưu trữ dữ liệu sự kiện từ các thành phần Cloud của hệ thống.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/06-dynamodb-table-overview.png" alt="Tổng quan cấu hình bảng DriverMonitoringEvents trên Amazon DynamoDB" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/06-dynamodb-table-overview.png" alt="Tổng quan cấu hình bảng DriverMonitoringEvents trên Amazon DynamoDB" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Hình 1. Tổng quan bảng DriverMonitoringEvents trên Amazon DynamoDB với Partition Key là driver_id, Sort Key là timestamp và trạng thái Active tại Region ap-southeast-1.</em></p>
 </div>
 
@@ -169,7 +169,7 @@ Sau khi truy vấn thành công, kiểm tra khu vực **Items returned** để x
 - `edge_intervention` thể hiện hành động cảnh báo đã được thực hiện tại thiết bị Edge.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/07-dynamodb-event-records.png" alt="Danh sách các bản ghi sự kiện giám sát tài xế trong DynamoDB" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/07-dynamodb-event-records.png" alt="Danh sách các bản ghi sự kiện giám sát tài xế trong DynamoDB" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Hình 2. Các bản ghi sự kiện giám sát tài xế được hiển thị trong Explore table items của Amazon DynamoDB.</em></p>
 </div>
 
