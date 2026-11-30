@@ -156,7 +156,7 @@ Nhờ đó, tổ chức có thể phát hiện lỗ hổng sớm hơn, giảm th
 Hình ảnh dưới đây minh họa kiến trúc AWS CI/CD Pipeline tích hợp các công cụ và dịch vụ DevSecOps nhằm thực hiện kiểm tra bảo mật, giám sát và kiểm soát trước khi triển khai ứng dụng lên môi trường Production.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/aws-devsecops-cicd-pipeline.png" alt="AWS CI/CD Pipeline tích hợp DevSecOps" style="width: 90%; max-width: 850px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/aws-devsecops-cicd-pipeline.png" alt="AWS CI/CD Pipeline tích hợp DevSecOps" style="width: 90%; max-width: 850px; border-radius: 8px;">
   <p><em>Hình 1 - AWS CI/CD Pipeline tích hợp DevSecOps để kiểm tra bảo mật trước khi triển khai Production</em></p>
 </div>
 
