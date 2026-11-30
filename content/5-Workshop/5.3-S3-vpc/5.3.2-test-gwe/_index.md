@@ -21,7 +21,7 @@ npm run dev
 2. Open your browser at `http://localhost:5173` (or access the global CloudFront HTTPS endpoint `https://di8pw2yp8likv.cloudfront.net`), sign in with a driver account, select **Edge Monitor** from the left sidebar, and click **Start Camera**.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/04-edge-monitor-dashboard.png" alt="FCAJ Edge Monitor Real-Time Webcam Inference" style="width: 90%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/04-edge-monitor-dashboard.png" alt="FCAJ Edge Monitor Real-Time Webcam Inference" style="width: 90%; max-width: 1200px; border-radius: 8px;">
   <p><em>Figure 4 - FCAJ Edge Monitor analyzing a live webcam stream in real time, displaying EAR, MAR, 3D Head Pose (Pitch/Yaw), Local Alert Output status, and Edge Watchdog telemetry.</em></p>
 </div>
 
@@ -63,7 +63,7 @@ As depicted in **Step 7 (Branch B – Local Event Buffer & Retry)** and **Step 8
 Open `C:\Users\MINH PHUONG\FCAJ_HANDOVER\data\driver_events.json` to inspect the recorded event payloads:
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/05-local-event-buffer.png" alt="Local Event Buffer driver_events.json" style="width: 90%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/05-local-event-buffer.png" alt="Local Event Buffer driver_events.json" style="width: 90%; max-width: 1200px; border-radius: 8px;">
   <p><em>Figure 5 - Local event buffer `data/driver_events.json` storing lightweight JSON metadata (approximately 220 bytes per event) with the `"synced_to_aws": true` synchronization flag.</em></p>
 </div>
 
