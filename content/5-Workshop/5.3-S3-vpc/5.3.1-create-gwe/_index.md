@@ -25,7 +25,7 @@ run_backend.bat
    - Starts the **Uvicorn** ASGI server using `backend.app.main:app` at `http://127.0.0.1:8000`.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/02-fastapi-backend.png" alt="FastAPI AI Backend Startup in CMD" style="width: 90%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/02-fastapi-backend.png" alt="FastAPI AI Backend Startup in CMD" style="width: 90%; max-width: 1200px; border-radius: 8px;">
   <p><em>Figure 2 - CMD console confirming the successful loading of MobileNetV3-Small, MediaPipe Face Landmarker, and background synchronization workers on port 8000.</em></p>
 </div>
 
