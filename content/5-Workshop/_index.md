@@ -1,31 +1,35 @@
 ---
 title: "Workshop"
-date: 2024-01-01
+date: 2026-11-29
 weight: 5
 chapter: false
-pre: " <b> 5. </b> "
+pre: "<b> 5. </b>"
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# Secure Hybrid Access to S3 using VPC Endpoints
+# FCAJ – DRIVER DROWSINESS & DISTRACTION DETECTION SYSTEM
 
-#### Overview
+## Overview
 
-**AWS PrivateLink** provides private connectivity to AWS services from VPCs and your on-premises networks, without exposing your traffic to the Public Internet.
+In this hands-on workshop, you will build and deploy the **FCAJ – Real-Time Driver Drowsiness & Distraction Detection System** using a **Hybrid Edge–Cloud Architecture** that combines **Local Edge Artificial Intelligence** with **6 AWS Serverless Cloud Services** in the **Asia Pacific (Singapore) – `ap-southeast-1`** region.
 
-In this lab, you will learn how to create, configure, and test VPC endpoints that enable your workloads to reach AWS services without traversing the Public Internet.
+The system is architected into two coordinated processing flows:
 
-You will create two types of endpoints to access Amazon S3: a Gateway VPC endpoint, and an Interface VPC endpoint. These two types of VPC endpoints offer different benefits depending on if you are accessing Amazon S3 from the cloud or your on-premises location
-+ **Gateway** - Create a gateway endpoint to send traffic to Amazon S3 or DynamoDB using private IP addresses.You route traffic from your VPC to the gateway endpoint using route tables.
-+ **Interface** - Create an interface endpoint to send traffic to endpoint services that use a Network Load Balancer to distribute traffic. Traffic destined for the endpoint service is resolved using DNS.
+- **Flow 1 – Local Edge AI Deployment**: Captures real-time 30 FPS webcam video directly on the Edge device (Laptop/PC), extracts 478 3D facial landmarks (`EAR`, `MAR`, `3D Head Pose: Pitch, Yaw, Roll`) using **MediaPipe Face Landmarker** and classifies eye closure states using **PyTorch MobileNetV3-Small** via a local **FastAPI** server (`< 30 ms` latency). It triggers immediate native **Vietnamese Voice Alerts** and buffers violation telemetry locally in `data/driver_events.json` for 100% offline survivability.
+- **Flow 2 – AWS Serverless Cloud Infrastructure**: Synchronizes lightweight JSON event metadata (`~220–300 bytes/event`, with zero raw camera video uploaded to preserve driver privacy) to the AWS Cloud using **Amazon API Gateway**, **AWS Lambda & AWS IAM**, **Amazon DynamoDB**, **Amazon CloudWatch**, **Amazon S3**, and **Amazon CloudFront HTTPS**.
 
-#### Content
+---
 
-1. [Workshop overview](5.1-Workshop-overview)
-2. [Prerequiste](5.2-Prerequiste/)
-3. [Access S3 from VPC](5.3-S3-vpc/)
-4. [Access S3 from On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (Bonus)](5.5-Policy/)
-6. [Clean up](5.6-Cleanup/)
+## Content
+
+1. [5.1. System Overview & Architecture](5.1-workshop-overview/)
+2. [5.2. Prerequisites](5.2-prerequiste/)
+3. [5.3. Local Edge AI Deployment](5.3-s3-vpc/)
+   - [5.3.1. FastAPI AI Backend & Local REST API System](5.3-s3-vpc/5.3.1-create-gwe/)
+   - [5.3.2. Real-Time Webcam Inference, Voice Alerting & Offline Event Buffer](5.3-s3-vpc/5.3.2-test-gwe/)
+4. [5.4. Flow 2 - Deploying 6 AWS Cloud Services](5.4-s3-onprem/)
+   - [5.4.1. Amazon DynamoDB - Create DriverMonitoringEvents Table](5.4-s3-onprem/5.4.1-prepare/)
+   - [5.4.2. AWS Lambda & IAM - Create Writer/Reader Functions and Configure Permissions](5.4-s3-onprem/5.4.2-create-interface-enpoint/)
+   - [5.4.3. Amazon API Gateway & CloudWatch - Configure HTTP API, CORS and Alarms](5.4-s3-onprem/5.4.3-test-endpoint/)
+   - [5.4.4. Amazon S3 & CloudFront - Static Web Hosting and HTTPS Distribution](5.4-s3-onprem/5.4.4-dns-simulation/)
+5. [5.5. AWS IAM Security Policies, Privacy and System Governance](5.5-policy/)
+6. [5.6. Clean up resources](5.6-cleanup/)
