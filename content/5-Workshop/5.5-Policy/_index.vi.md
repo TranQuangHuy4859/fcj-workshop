@@ -11,7 +11,7 @@ Trong một hệ thống giám sát tài xế ứng dụng Trí tuệ nhân tạ
 Mục này tổng hợp các **Chính sách Bảo mật (Security Policies)**, **Nguyên tắc Quyền riêng tư (Privacy-by-Design)** và **Cơ chế Quản trị (Governance)** được áp dụng xuyên suốt giữa **Luồng 1 (Local Edge AI)** và **Luồng 2 (AWS Serverless Cloud)**.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/anh15_security.png" alt="Chính sách bảo mật, bảo vệ quyền riêng tư và quản trị hệ thống FCAJ" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/anh15_security.png" alt="Chính sách bảo mật, bảo vệ quyền riêng tư và quản trị hệ thống FCAJ" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Hình 13. Các cơ chế bảo mật, bảo vệ quyền riêng tư và quản trị được áp dụng trong hệ thống FCAJ.</em></p>
 </div>
 
