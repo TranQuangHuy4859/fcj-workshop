@@ -21,7 +21,7 @@ The complete source code for Flow 1, together with the pretrained AI model weigh
 **GitHub Repository:** [https://github.com/miphphuong-eng/fcaj-driver-monitoring](https://github.com/miphphuong-eng/fcaj-driver-monitoring)
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/01-github-repository.png" alt="FCAJ GitHub Repository Structure" style="width: 92%; max-width: 1100px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/01-github-repository.png" alt="FCAJ GitHub Repository Structure" style="width: 92%; max-width: 1100px; border-radius: 8px;">
   <p><em>Figure 1 - Six core directories and the automation scripts in the FCAJ GitHub Repository.</em></p>
 </div>
 
