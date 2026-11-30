@@ -13,32 +13,32 @@ pre: " <b> 2. </b> "
 
 **Driver Drowsiness & Distraction Detection** is a monitoring system designed to detect early signs of driver drowsiness or distraction while driving using **Computer Vision** combined with **AWS Cloud** (deployed in the **`ap-southeast-1` – Singapore** Region), aiming to raise road safety awareness and reduce potential accident risks.
 
-Instead of continuously streaming raw video to the cloud for processing, the system adopts a **Hybrid Edge AI + AWS Serverless** architecture with two decoupled processing flows:
-* **At the Edge (Flow 1 – Edge Device / Local):** Facial video frames captured from the webcam (`640×480`) are processed locally in real time via **FastAPI Local Backend**, **OpenCV**, **MediaPipe Face Landmarker (478 landmarks)**, and **MobileNetV3-Small** to extract behavioral features, perform spatiotemporal state analysis, and trigger instant Vietnamese voice alerts through the device speaker. Raw video is never transmitted outside the local device.
-* **On AWS Cloud (Flow 2 – AWS Serverless):** Only lightweight JSON **metadata** of detected anomaly events (`event_id`, `driver_id`, `event_type`, `severity`, `edge_intervention`, `ear`, `mar`, `timestamp`) is sent to AWS via **Amazon API Gateway (HTTP API)** and **AWS Lambda** for validation, deduplication using **Conditional `PutItem`**, storage in **Amazon DynamoDB**, and visualization on a Web Dashboard (**Amazon S3 + CloudFront OAC**) secured by **Amazon Cognito**.
+Instead of continuously streaming raw video to the cloud for processing, the system adopts a **Hybrid Edge AI + AWS Serverless** model with two decoupled processing flows:
+* **At the Edge (Flow 1 – Edge Device / Local):** Facial images captured from the webcam (`640×480`) are processed directly on-device via **FastAPI Local Backend**, **OpenCV**, **MediaPipe Face Landmarker (478 landmarks)**, and **MobileNetV3-Small** to extract behavioral features, perform spatiotemporal state analysis, and trigger instant Vietnamese voice alerts through the device speaker. Raw video is never transmitted outside the local device.
+* **On AWS Cloud (Flow 2 – AWS Serverless):** Only JSON **metadata** of detected anomaly events (`event_id`, `driver_id`, `event_type`, `severity`, `edge_intervention`, `ear`, `mar`, `timestamp`) is sent to AWS via **Amazon API Gateway (HTTP API)** and **AWS Lambda** for validation, deduplication using **Conditional `PutItem`**, storage in **Amazon DynamoDB**, and visualization on a Web Dashboard (**Amazon S3 + CloudFront OAC**) secured by **Amazon Cognito**.
 
 ---
 
 ### 2. Objectives & Scope
 
 **Project Objectives**
-* Build an on-device Computer Vision pipeline at the edge to extract facial metrics including **EAR** (*Eye Aspect Ratio*), **MAR** (*Mouth Aspect Ratio*), eye-region classification via **MobileNetV3-Small** (`Open`, `Half-Open`, `Closed`), **Head Pose** estimation (`Pitch`, `Yaw`, `Roll` calibrated over 25 frames), and experimental **Gaze Direction** tracking.
-* Implement a spatiotemporal state analyzer (**`DriverStateEngine`**) based on sliding windows and rule-based logic to accurately classify 5 driver states, minimize false alarms, and deliver 3-level local Vietnamese voice alerts.
+* Build a computer vision pipeline at the edge to extract facial metrics including **EAR** (*Eye Aspect Ratio*), **MAR** (*Mouth Aspect Ratio*), eye-region state classification via **MobileNetV3-Small** (`Open`, `Half-Open`, `Closed`), **Head Pose** estimation (`Pitch`, `Yaw`, `Roll` calibrated over 25 frames), and experimental **Gaze Direction** tracking.
+* Apply a spatiotemporal state analyzer (**`DriverStateEngine`**) based on sliding windows and rule-based logic to accurately recognize 5 driver states, minimize false alarms, and deliver 3-level local Vietnamese voice alerts.
 * Deploy a lightweight, secure, and cost-optimized **AWS Serverless** backend (`$2.60/month`) to ingest, deduplicate, store, and query event history.
-* Ensure uninterrupted system operation during Internet outages through local CSV feature logging, local event caching (**Local Event Buffer**), and automated retries (**Background Retry Worker** running every 5 seconds).
+* Ensure stable system operation even during Internet outages through local CSV feature logging, local event buffering (**Local Event Buffer**), and automated retries (**Background Retry Worker** running every 5 seconds).
 
 **Project Scope**
-* **Edge AI Processing:** Capture frames via webcam (`640×480`), detect 478 facial landmarks, extract 34 feature metrics, and analyze driver states over time. The **Gaze Direction** component (utilizing iris landmarks `468–477`) is implemented in an experimental research branch and requires further evaluation before being promoted to an official detection criterion.
-* **AWS Cloud Infrastructure:** Deploy a complete Serverless stack in the **`ap-southeast-1` (Singapore)** Region comprising **Amazon API Gateway (HTTP API)**, **AWS Lambda** (`DriverEventWriter` & `DriverEventReader`), **Amazon DynamoDB** (`DriverMonitoringEvents`), **Amazon Cognito**, **Amazon S3 (private)**, **Amazon CloudFront (OAC)**, **Amazon CloudWatch**, **AWS IAM**, **AWS CloudTrail**, and **AWS Budgets** (with **AWS WAF** as an *Optional* perimeter protection layer).
-* **Testing & Evaluation:** Evaluate detection accuracy across varying lighting conditions and camera angles, and verify data synchronization reliability during network disconnection and recovery.
+* **Edge AI Processing:** Capture frames via webcam (`640×480`), detect 478 facial landmarks, extract 34 feature metrics, and analyze states over time. The **Gaze Direction** component (utilizing iris landmarks `468–477`) is implemented in an experimental research branch and requires further evaluation before being promoted to an official detection criterion.
+* **AWS Cloud Infrastructure:** Build a complete Serverless stack in the **`ap-southeast-1` (Singapore)** Region comprising **Amazon API Gateway (HTTP API)**, **AWS Lambda** (`DriverEventWriter` & `DriverEventReader`), **Amazon DynamoDB** (`DriverMonitoringEvents`), **Amazon Cognito**, **Amazon S3 (private)**, **Amazon CloudFront (OAC)**, **Amazon CloudWatch**, **AWS IAM**, **AWS CloudTrail**, and **AWS Budgets** (along with **AWS WAF** as an *Optional* extended protection component).
+* **Testing & Evaluation:** Evaluate detection accuracy across varying lighting conditions and camera angles, and test data synchronization reliability during network disconnection and recovery.
 
 ---
 
 ### 3. Challenges to Address
 
-* **Difficulty in Timely Detection of Drowsiness and Distraction:** Behavioral cues such as prolonged eye closure, frequent yawning, head posture shifts, or gaze deviation occur rapidly, making it difficult for drivers to self-monitor without continuous automated assistance.
-* **Limitations of Centralized Cloud Video Processing:** Streaming real-time video to the cloud demands substantial network bandwidth, introduces response latency in safety-critical scenarios requiring instant alerts, incurs high infrastructure costs, and raises significant driver privacy concerns.
-* **Data Loss or Duplication Under Unstable Network Conditions:** Devices operating inside moving vehicles frequently experience intermittent connectivity. Without local buffering and unique event identification, alert records risk being lost or duplicated during retry attempts.
+* **Difficulty in Timely Detection of Drowsiness and Distraction:** Behavioral cues such as prolonged eye closure, continuous yawning, head posture changes, or gaze deviation occur rapidly, making it difficult for drivers to self-monitor without continuous automated tracking support.
+* **Limitations of Centralized Cloud Video Processing:** Streaming real-time video to the cloud requires high network bandwidth, increases response latency in scenarios demanding instant alerts, incurs high infrastructure costs, and poses potential risks to driver visual privacy.
+* **Data Loss or Duplication Under Unstable Network Conditions:** Devices operating on moving vehicles frequently experience temporary network drops. Without local buffering and unique event identification control, alert data risks being lost or recorded multiple times during retries.
 
 ---
 
@@ -46,18 +46,18 @@ Instead of continuously streaming raw video to the cloud for processing, the sys
 
 ![Driver Drowsiness & Distraction Detection Architecture](/fcj-workshop-template/images/33.png)
 
-#### 10-Stage End-to-End System Workflow
+#### 10-Stage System Processing Workflow
 
-1. **Edge Data Acquisition:** The webcam captures real-time facial video through the browser (`WebRTC getUserMedia`, `640×480` resolution) and sends local JPEG frames (~5 FPS) to the **FastAPI Local Backend** (with an in-browser WebAssembly fallback mode). Raw video is never transmitted to AWS.
-2. **Edge AI Inference:** **OpenCV**, **MediaPipe Face Landmarker (478 landmarks)**, **MobileNetV3-Small** (classifying eye-region crops as `Open`, `Half-Open`, or `Closed`), and **Head Pose Estimation** (25-frame neutral posture calibration) extract **EAR**, **MAR**, head rotation angles (`Pitch`, `Yaw`, `Roll`), and experimental **Gaze Direction**.
-3. **Spatiotemporal State Analysis (`DriverStateEngine`):** Extracted spatial features are fed into a sliding-window, rule-based temporal engine to classify 5 states (`NORMAL`, `DROWSY_CANDIDATE`, `DISTRACTION_CANDIDATE`, `YAWNING_CANDIDATE`, `UNKNOWN`) using duration thresholds and hysteresis logic.
-4. **Instant Local Alerting & On-Device Storage:** The system executes 3 parallel branches: playing 3-level Vietnamese voice alerts through the local speaker; logging 34 per-frame metrics to CSV files for analysis; and storing event metadata with a unique `event_id` in the **Local Event Buffer** (`data/driver_events.json`), automatically retrying unsynced records every 5 seconds via the **Background Retry Worker** during network outages.
-5. **Cloud Metadata Transmission:** The edge device sends JSON metadata payloads over **HTTPS `POST /events`** to **Amazon API Gateway (HTTP API)** in `ap-southeast-1`.
-6. **Event Validation & Deduplicated Persistence:** API Gateway routes requests to **AWS Lambda (`DriverEventWriter`)** to validate payload integrity, then executes a **Conditional `PutItem`** into **Amazon DynamoDB (`DriverMonitoringEvents`)** keyed on `event_id` to prevent duplicate entries upon retries.
-7. **Authentication & Authorization:** The Web Dashboard uses **Amazon Cognito User Pool** for user registration, sign-in, and **JWT** issuance, while **API Gateway** enforces access control via a **JWT Authorizer**.
-8. **Event History Querying:** When users view historical events on the Dashboard, the client sends **`GET /events`** through API Gateway to **AWS Lambda (`DriverEventReader`)** to query DynamoDB by `driver_id`.
-9. **Dashboard Delivery:** The static Frontend (**React + Vite**) is hosted in a private **Amazon S3** bucket and delivered globally through **Amazon CloudFront** using **Origin Access Control (OAC)**.
-10. **System Monitoring & Governance:** **Amazon CloudWatch** collects API access logs, Lambda logs, errors, duration, and DynamoDB metrics for operational alerting; **AWS IAM** enforces least-privilege permissions; **AWS CloudTrail** audits account API activity; and **AWS Budgets** monitors operational spend.
+1. **Edge Data Collection:** The webcam captures real-time facial images of the driver via the browser (`WebRTC getUserMedia`, `640×480` resolution) and sends local JPEG frames (~5 FPS) to the **FastAPI Local Backend** (with a fallback mode running WebAssembly models directly in the browser). Raw video is not transmitted to AWS.
+2. **Edge AI Processing:** **OpenCV**, **MediaPipe Face Landmarker (478 landmarks)**, **MobileNetV3-Small** (classifying eye-region images as `Open`, `Half-Open`, `Closed`), and **Head Pose Estimation** (25-frame neutral posture calibration) are used to extract **EAR**, **MAR**, head rotation angles (`Pitch`, `Yaw`, `Roll`), and experimental **Gaze Direction**.
+3. **Spatiotemporal State Analysis (`DriverStateEngine`):** Spatial features are passed through a sliding-window, rule-based temporal analyzer to classify 5 states (`NORMAL`, `DROWSY_CANDIDATE`, `DISTRACTION_CANDIDATE`, `YAWNING_CANDIDATE`, `UNKNOWN`) using duration thresholds and hysteresis.
+4. **Instant Alerting & On-Device Storage:** The system executes 3 parallel branches: playing 3-level Vietnamese voice alerts through the device speaker; logging 34 per-frame metrics to CSV for research; and storing event metadata with a unique `event_id` in the **Local Event Buffer** (`data/driver_events.json`), automatically retrying every 5 seconds via the **Background Retry Worker** during network interruptions.
+5. **Sending Data to AWS:** The device sends JSON metadata payloads over **HTTPS `POST /events`** to **Amazon API Gateway (HTTP API)** in the `ap-southeast-1` Region.
+6. **Event Validation and Recording:** Requests from API Gateway are routed to the **AWS Lambda (`DriverEventWriter`)** function to validate payload integrity. Lambda then executes a **Conditional `PutItem`** into the **Amazon DynamoDB (`DriverMonitoringEvents`)** table keyed on `event_id` to prevent duplicate event writes upon `retry`.
+7. **Sign-In and Authentication:** The Dashboard uses **Amazon Cognito User Pool** to manage registration, sign-in, and **JWT** issuance, while **API Gateway** integrates a **JWT Authorizer** to authenticate access for each request.
+8. **Querying Event History:** When users view event history on the Dashboard, the application sends **`GET /events`** through API Gateway to the **AWS Lambda (`DriverEventReader`)** function to query data from DynamoDB by `driver_id`.
+9. **Displaying the Dashboard:** The static Frontend (**React + Vite**) is bundled, stored on **Amazon S3 (private)**, and delivered through **Amazon CloudFront** using **Origin Access Control (OAC)**.
+10. **System Monitoring and Governance:** **Amazon CloudWatch** collects API access logs, Lambda logs, errors, duration, and DynamoDB metrics to alert on anomalies; **AWS IAM** enforces least-privilege access control; **AWS CloudTrail** logs account activity history; and **AWS Budgets** monitors operational budgets.
 
 #### Summary of AWS Services Used
 
@@ -85,8 +85,8 @@ The project execution roadmap aligns with the 11-week internship schedule (**Sep
   * Deploy the complete Serverless stack in AWS Region `ap-southeast-1`: DynamoDB, Cognito, Lambda (`DriverEventWriter` & `DriverEventReader`), API Gateway, S3 (private), CloudFront (OAC), CloudWatch, IAM, CloudTrail, and AWS Budgets.
   * Refine the **Local Event Buffer & Retry (5-second interval)** mechanism, tune **`DriverStateEngine`** thresholds, and evaluate the stability of the experimental **Gaze Direction** branch.
   * Conduct accuracy testing across diverse lighting conditions and camera angles, and validate offline-to-online data synchronization.
-* **Phase 4 – Final Documentation & Live Demo (Week 11 | Nov 30, 2026):**
-  * Complete project documentation on the Hugo workshop site (GitHub Pages), deliver a live end-to-end demo from Edge to Cloud, and clean up AWS resources upon completion.
+* **Phase 4 – Report Consolidation & Project Demo (Week 11 | Nov 30, 2026):**
+  * Finalize project documentation on the reporting site, run a live end-to-end demo of the data flow from Edge to Cloud, and clean up AWS resources upon completion.
 
 ---
 
