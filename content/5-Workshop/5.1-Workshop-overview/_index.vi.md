@@ -22,7 +22,7 @@ Việc tách biệt hai luồng giúp giảm độ trễ cảnh báo, bảo vệ
 ## 1. Kiến trúc tổng thể hệ thống
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/fcaj-architecture-diagram.jpg" alt="Sơ đồ kiến trúc FCAJ" style="width: 90%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/fcaj-architecture-diagram.jpg" alt="Sơ đồ kiến trúc FCAJ" style="width: 90%; max-width: 1200px; border-radius: 8px;">
   <p><em>Hình 1 - Kiến trúc Hybrid Edge-Cloud tổng thể của hệ thống Driver Drowsiness & Distraction Detection.</em></p>
 </div>
 
