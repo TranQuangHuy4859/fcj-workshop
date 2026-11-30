@@ -25,7 +25,7 @@ run_backend.bat
    - Starts the **Uvicorn** ASGI server using `backend.app.main:app` at `http://127.0.0.1:8000`.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/02-fastapi-backend.png" alt="FastAPI AI Backend Startup in CMD" style="width: 90%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/02-fastapi-backend.png" alt="FastAPI AI Backend Startup in CMD" style="width: 90%; max-width: 1200px; border-radius: 8px;">
   <p><em>Figure 2 - CMD console confirming the successful loading of MobileNetV3-Small, MediaPipe Face Landmarker, and background synchronization workers on port 8000.</em></p>
 </div>
 
@@ -56,7 +56,7 @@ Open a web browser and navigate to the interactive OpenAPI documentation:
 `http://127.0.0.1:8000/docs`
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/03-fastapi-swagger-ui.png" alt="FastAPI Swagger UI" style="width: 90%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/03-fastapi-swagger-ui.png" alt="FastAPI Swagger UI" style="width: 90%; max-width: 1200px; border-radius: 8px;">
   <p><em>Figure 3 - FastAPI Swagger UI displaying the local REST API endpoints for Flow 1.</em></p>
 </div>
 
