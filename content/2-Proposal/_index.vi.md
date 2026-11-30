@@ -134,7 +134,7 @@ Trình duyệt hiện đại thường chặn `navigator.mediaDevices.getUserMed
 ### 4.4. Sơ đồ kiến trúc tổng thể
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/33.png" alt="Kiến trúc Edge-Cloud kết hợp của hệ thống FCAJ phát hiện tài xế buồn ngủ và mất tập trung" style="width: 95%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/33.png" alt="Kiến trúc Edge-Cloud kết hợp của hệ thống FCAJ phát hiện tài xế buồn ngủ và mất tập trung" style="width: 95%; max-width: 1200px; border-radius: 8px;">
   <p><em>Hình 1. Kiến trúc Edge-Cloud mục tiêu của hệ thống FCAJ Driver Drowsiness & Distraction Detection.</em></p>
 </div>
 
