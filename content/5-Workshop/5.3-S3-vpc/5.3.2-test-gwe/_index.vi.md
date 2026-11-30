@@ -21,7 +21,7 @@ npm run dev
 2. Mở trình duyệt và truy cập `http://localhost:5173` (hoặc sử dụng CloudFront HTTPS endpoint toàn cục `https://di8pw2yp8likv.cloudfront.net`). Đăng nhập bằng tài khoản người lái, chọn **Edge Monitor** ở thanh điều hướng bên trái và nhấn **Start Camera**.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/04-edge-monitor-dashboard.png" alt="Giao diện FCAJ Edge Monitor nhận diện webcam thời gian thực" style="width: 90%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/04-edge-monitor-dashboard.png" alt="Giao diện FCAJ Edge Monitor nhận diện webcam thời gian thực" style="width: 90%; max-width: 1200px; border-radius: 8px;">
   <p><em>Hình 4 - FCAJ Edge Monitor phân tích luồng webcam trực tiếp theo thời gian thực, hiển thị EAR, MAR, tư thế đầu 3D (Pitch/Yaw), trạng thái Local Alert Output và thông tin giám sát Edge Watchdog.</em></p>
 </div>
 
@@ -63,7 +63,7 @@ Như thể hiện trong **Bước 7 (Branch B – Local Event Buffer & Retry)** 
 Mở file `C:\Users\MINH PHUONG\FCAJ_HANDOVER\data\driver_events.json` để kiểm tra các sự kiện đã được ghi nhận:
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/05-local-event-buffer.png" alt="Local Event Buffer driver_events.json" style="width: 90%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/05-local-event-buffer.png" alt="Local Event Buffer driver_events.json" style="width: 90%; max-width: 1200px; border-radius: 8px;">
   <p><em>Hình 5 - Local Event Buffer `data/driver_events.json` lưu metadata JSON gọn nhẹ (khoảng 220 bytes mỗi sự kiện) cùng trạng thái đồng bộ `"synced_to_aws": true`.</em></p>
 </div>
 
