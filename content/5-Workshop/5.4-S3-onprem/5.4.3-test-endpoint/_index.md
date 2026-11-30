@@ -67,7 +67,7 @@ The complete endpoints are:
 - `GET https://o0ffwvi2v5.execute-api.ap-southeast-1.amazonaws.com/events`
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/10-api-gateway-routes.png" alt="Amazon API Gateway POST events and GET events Routes configuration" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/10-api-gateway-routes.png" alt="Amazon API Gateway POST events and GET events Routes configuration" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Figure 5. Configuration of the POST /events and GET /events Routes in the fcaj-driver-monitoring-api HTTP API, integrated with DriverEventWriter and DriverEventReader respectively.</em></p>
 </div>
 
@@ -115,7 +115,7 @@ Set the following parameters:
 This configuration allows the CloudFront frontend and local development environment to send requests to API Gateway using the configured origins, methods, and headers.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/11-api-gateway-cors.png" alt="Amazon API Gateway CORS configuration" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/11-api-gateway-cors.png" alt="Amazon API Gateway CORS configuration" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Figure 6. CORS configuration on Amazon API Gateway to allow the CloudFront frontend and local development environment to send requests to FCAJ endpoints.</em></p>
 </div>
 
@@ -161,7 +161,7 @@ The two Log Groups used in FCAJ are:
 These logs help identify execution duration, memory usage, and potential causes of failures when Lambda cannot process a request successfully.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/NguyenMinhPhuong_Workshop/images/14-cloudwatch-logs.png" alt="CloudWatch Log Groups monitoring two AWS Lambda functions" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <img src="/fcj-workshop-template/images/14-cloudwatch-logs.png" alt="CloudWatch Log Groups monitoring two AWS Lambda functions" style="width: 92%; max-width: 1020px; border-radius: 8px;">
   <p><em>Figure 7. Monitoring the /aws/lambda/DriverEventWriter and /aws/lambda/DriverEventReader Log Groups in Amazon CloudWatch.</em></p>
 </div>
 
