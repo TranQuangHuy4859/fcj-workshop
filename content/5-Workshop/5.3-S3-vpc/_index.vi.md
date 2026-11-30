@@ -20,7 +20,7 @@ Toàn bộ mã nguồn của Luồng 1 cùng trọng số mô hình AI đã hu�
 **GitHub Repository:** [https://github.com/miphphuong-eng/fcaj-driver-monitoring](https://github.com/miphphuong-eng/fcaj-driver-monitoring)
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/01-github-repository.png" alt="Cấu trúc GitHub Repository dự án FCAJ" style="width: 92%; max-width: 1100px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/01-github-repository.png" alt="Cấu trúc GitHub Repository dự án FCAJ" style="width: 92%; max-width: 1100px; border-radius: 8px;">
   <p><em>Hình 1 - Cấu trúc 6 thư mục cốt lõi và các kịch bản tự động hóa trong GitHub Repository của dự án FCAJ.</em></p>
 </div>
 
