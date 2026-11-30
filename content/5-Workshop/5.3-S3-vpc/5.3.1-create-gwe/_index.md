@@ -56,7 +56,7 @@ Open a web browser and navigate to the interactive OpenAPI documentation:
 `http://127.0.0.1:8000/docs`
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/03-fastapi-swagger-ui.png" alt="FastAPI Swagger UI" style="width: 90%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/03-fastapi-swagger-ui.png" alt="FastAPI Swagger UI" style="width: 90%; max-width: 1200px; border-radius: 8px;">
   <p><em>Figure 3 - FastAPI Swagger UI displaying the local REST API endpoints for Flow 1.</em></p>
 </div>
 
