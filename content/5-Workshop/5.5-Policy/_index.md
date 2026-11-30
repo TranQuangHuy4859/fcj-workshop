@@ -1,99 +1,151 @@
 ---
-title : "VPC Endpoint Policies"
-date : 2024-01-01
-weight : 5
-chapter : false
-pre : " <b> 5.5. </b> "
+title: "AWS IAM Security Policies, Privacy and System Governance"
+date: 2026-11-29
+weight: 5
+chapter: false
+pre: "<b> 5.5. </b>"
+---
+In an AI-powered driver monitoring system that combines Edge Computing and Cloud services, protecting drivers' personal images, controlling access to databases, and managing operational costs are essential requirements.
+
+This section summarizes the **Security Policies**, **Privacy-by-Design Principles**, and **Governance Mechanisms** applied across both **Flow 1 (Local Edge AI)** and **Flow 2 (AWS Serverless Cloud)**.
+
+<div style="text-align: center; margin: 20px 0;">
+  <img src="/NguyenMinhPhuong_Workshop/images/anh15_security.png" alt="FCAJ security policies, privacy protection and AWS system governance" style="width: 92%; max-width: 1020px; border-radius: 8px;">
+  <p><em>Figure 13. Security, privacy protection, and governance mechanisms applied to the FCAJ system.</em></p>
+</div>
+
 ---
 
-When you create an interface or gateway endpoint, you can attach an endpoint policy to it that controls access to the service to which you are connecting. A VPC endpoint policy is an IAM resource policy that you attach to an endpoint. If you do not attach a policy when you create an endpoint, AWS attaches a default policy for you that allows full access to the service through the endpoint.
+## 1. Least-Privilege Access Control with AWS IAM
 
-You can create a policy that restricts access to specific S3 buckets only. This is useful if you only want certain S3 Buckets to be accessible through the endpoint.
+Instead of granting full account-level permissions through `AdministratorAccess`, each **AWS Lambda** function (`DriverEventWriter` and `DriverEventReader`) and the **Amazon S3 Bucket** follow the **Principle of Least Privilege**.
 
-In this section you will create a VPC endpoint policy that restricts access to the S3 bucket specified in the VPC endpoint policy.
+| AWS Component | Applied Policy | Resource Scope | Security Purpose |
+|---|---|---|---|
+| **`DriverEventWriter` Lambda** | `dynamodb:PutItem`, `dynamodb:UpdateItem` | `arn:aws:dynamodb:ap-southeast-1:*:table/DriverMonitoringEvents` | Allows the function to write event records to the designated `DriverMonitoringEvents` table |
+| **`DriverEventReader` Lambda** | `dynamodb:Query`, `dynamodb:Scan`, `dynamodb:GetItem` | `arn:aws:dynamodb:ap-southeast-1:*:table/DriverMonitoringEvents` | Allows the function to retrieve data for the Web Dashboard without granting table deletion permissions |
+| **CloudWatch Logging** | `logs:CreateLogGroup`, `logs:CreateLogStream`, `logs:PutLogEvents` | `arn:aws:logs:ap-southeast-1:*:*` | Allows Lambda functions to write execution logs to CloudWatch Logs |
+| **Amazon S3 Bucket Policy** | `s3:GetObject` through CloudFront Origin Access Control (OAC) | `arn:aws:s3:::fcaj-driver-monitoring-phuong2026/*` | Allows CloudFront to retrieve static Web assets while preventing unauthorized direct write or delete access |
 
-![endpoint diagram](/images/5-Workshop/5.5-Policy/s3-bucket-policy.png)
+### IAM Inline Policy Configuration (JSON)
 
-#### Connect to an EC2 instance and verify connectivity to S3
+The following JSON illustrates the DynamoDB and CloudWatch Logs permissions required by the Lambda execution role:
 
-1. Start a new AWS Session Manager session on the instance named Test-Gateway-Endpoint. From the session, verify that you can list the contents of the bucket you created in Part 1: Access S3 from VPC:
-
-```
-aws s3 ls s3://\<your-bucket-name\>
-```
-![test](/images/5-Workshop/5.5-Policy/test1.png)
-
-The bucket contents include the two 1 GB files uploaded in earlier.
-
-2. Create a new S3 bucket; follow the naming pattern you used in Part 1, but add a '-2' to the name. Leave other fields as default and click create
-
-![create bucket](/images/5-Workshop/5.5-Policy/create-bucket.png)
-
-Successfully create bucket
-
-![Success](/images/5-Workshop/5.5-Policy/create-bucket-success.png)
-
-3. Navigate to: Services > VPC > Endpoints, then select the Gateway VPC endpoint you created earlier. Click the Policy tab. Click Edit policy.
-
-![policy](/images/5-Workshop/5.5-Policy/policy1.png)
-
-The default policy allows access to all S3 Buckets through the VPC endpoint.
-
-4. In Edit Policy console, copy & Paste the following policy, then replace yourbucketname-2 with your 2nd bucket name. This policy will allow access through the VPC endpoint to your new bucket, but not any other bucket in Amazon S3. Click Save to apply the policy.
-
-```
+```json
 {
-  "Id": "Policy1631305502445",
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "Stmt1631305501021",
-      "Action": "s3:*",
+      "Sid": "LeastPrivilegeDynamoDBAccess",
       "Effect": "Allow",
-      "Resource": [
-      				"arn:aws:s3:::yourbucketname-2",
-       				"arn:aws:s3:::yourbucketname-2/*"
-       ],
-      "Principal": "*"
+      "Action": [
+        "dynamodb:PutItem",
+        "dynamodb:GetItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-southeast-1:*:table/DriverMonitoringEvents"
+    },
+    {
+      "Sid": "LeastPrivilegeCloudWatchLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:ap-southeast-1:*:*"
     }
   ]
 }
 ```
 
-![custom policy](/images/5-Workshop/5.5-Policy/policy2.png)
+In the actual deployment, permissions should be separated between `DriverEventWriter` and `DriverEventReader` so that each function receives only the actions it requires. The S3 bucket policy for CloudFront OAC is configured separately from the Lambda execution role.
 
-Successfully customize policy
+---
 
-![success](/static/images/5-Workshop/5.5-Policy/success.png)
+## 2. Privacy-by-Design Security Policy
 
-5. From your session on the Test-Gateway-Endpoint instance, test access to the S3 bucket you created in Part 1: Access S3 from VPC
-```
-aws s3 ls s3://<yourbucketname>
-```
+A key difference between the **FCAJ Hybrid Edge–Cloud Architecture** and traditional camera surveillance systems is its focus on the **Privacy-by-Design** principle.
 
-This command will return an error because access to this bucket is not permitted by your new VPC endpoint policy:
+The system minimizes the amount of personal data transferred to the Cloud by processing camera frames locally and synchronizing only the metadata required for monitoring.
 
-![error](/static/images/5-Workshop/5.5-Policy/error.png)
+The following policies are applied:
 
-6. Return to your home directory on your EC2 instance ` cd~ `
+1. **No original images or videos are uploaded to the Cloud**
 
-+ Create a file ```fallocate -l 1G test-bucket2.xyz ```
-+ Copy file to 2nd bucket ```aws s3 cp test-bucket2.xyz s3://<your-2nd-bucket-name>```
+   All webcam frames (`30 FPS`) are processed temporarily in the laptop's RAM using `MediaPipe Face Landmarker` and `MobileNetV3-Small`. The original frames are not transmitted to AWS and are released from memory after processing.
 
-![success](/static/images/5-Workshop/5.5-Policy/test2.png)
+2. **Only lightweight event metadata is synchronized (`~220–300 bytes`)**
 
-This operation succeeds because it is permitted by the VPC endpoint policy.
+   When abnormal behavior is detected, such as drowsiness, yawning, or distraction, the system sends only numerical event metadata, including:
 
-![success](/static/images/5-Workshop/5.5-Policy/test2-success.png)
+   - `ear`
+   - `mar`
+   - `head_yaw`
+   - `head_pitch`
+   - `severity`
+   - `timestamp`
 
-+ Then we test access to the first bucket by copy the file to 1st bucket `aws s3 cp test-bucket2.xyz s3://<your-1st-bucket-name>`
+   These event records are transmitted to Amazon API Gateway through encrypted **HTTPS connections using TLS 1.2/1.3**.
 
-![fail](/static/images/5-Workshop/5.5-Policy/test2-fail.png)
+3. **Account information and OTP recovery protection**
 
-This command will return an error because access to this bucket is not permitted by your new VPC endpoint policy.
+   - User passwords must not be stored as plaintext. Passwords are processed using a one-way password-hashing mechanism before storage or synchronization.
+   - Sensitive configuration values, such as the Gmail SMTP application password (`SMTP_PASSWORD`), are stored in a local `.env` file.
+   - The `.env` file is excluded from GitHub version control through `.gitignore` to prevent accidental exposure of credentials.
 
-#### Part 3 Summary:
+These measures reduce unnecessary personal data collection and help protect sensitive information throughout the system.
 
-In this section, you created a VPC endpoint policy for Amazon S3, and used the AWS CLI to test the policy. AWS CLI actions targeted to your original S3 bucket failed because you applied a policy that only allowed access to the second bucket you created. AWS CLI actions targeted for your second bucket succeeded because the policy allowed them. These policies can be useful in situations where you need to control access to resources through VPC endpoints.
+---
 
+## 3. Traffic Protection and Cost Governance (AWS CloudTrail & AWS Budgets)
 
+To maintain operational security and control Cloud expenses in accordance with the architecture defined in Section `5.1`, the FCAJ system applies the following governance mechanisms.
+
+### A. Cross-Origin Access Control and HTTPS Enforcement
+
+- **Amazon CloudFront:** Configured with `Redirect HTTP to HTTPS` to ensure that browser access is redirected to encrypted HTTPS connections.
+- **Amazon API Gateway:** Configured to allow the required HTTP methods: `GET`, `POST`, and `OPTIONS`.
+- **CORS Headers:** Restricted to the required request headers, including `Content-Type`, `Authorization`, and `X-Driver-Id`.
+
+These configurations help control cross-origin requests and protect data transmitted between the browser and Cloud services.
+
+### B. Infrastructure Activity Tracking with AWS CloudTrail
+
+**AWS CloudTrail** records account activity and API calls made to AWS services.
+
+Infrastructure changes, such as modifying Lambda functions, updating DynamoDB configurations, or changing S3 Bucket Policies, can be tracked through CloudTrail event history.
+
+These records support security auditing, troubleshooting, and investigation of unexpected configuration changes.
+
+### C. Cloud Cost Control with AWS Budgets
+
+To prevent unexpected Cloud expenses, **AWS Budgets** is used to configure monthly cost thresholds.
+
+For example, a budget can be configured with an alert when actual or forecasted spending exceeds **`$5.00/month`**.
+
+Email notifications help the project team identify unusual increases in resource consumption and review AWS usage before costs become excessive.
+
+---
+
+## 4. Project Architecture Summary (Conclusion)
+
+The **FCAJ – Driver Drowsiness & Distraction Detection System** combines **Local Edge AI** and **AWS Serverless Cloud** into an integrated monitoring architecture.
+
+**At the Edge Device (Flow 1):**
+
+- Detects driver eye conditions, mouth movements, and 3D head posture in real time.
+- Provides immediate Vietnamese voice alerts with a reported response time of `< 30 ms`.
+- Continues local detection and warning operations without an Internet connection.
+- Uses the local event buffer `data/driver_events.json` to retain event records when Cloud connectivity is unavailable.
+
+**On AWS Cloud (Flow 2):**
+
+- Integrates six AWS service groups: **Amazon DynamoDB, AWS Lambda & IAM, Amazon API Gateway, Amazon CloudWatch, Amazon S3, and Amazon CloudFront**.
+- Stores and retrieves driver monitoring events through a Serverless backend.
+- Provides centralized event history and monitoring data for the Web Dashboard.
+- Applies IAM access control, HTTPS communication, CloudTrail activity tracking, and AWS Budgets for security and cost governance.
+
+**Conclusion:** By combining real-time Edge AI processing with AWS Serverless Cloud infrastructure, FCAJ provides a monitoring solution that separates local detection from centralized data management. Privacy protection, access control, operational monitoring, and cost governance are considered throughout the system architecture.
