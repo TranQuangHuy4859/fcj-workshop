@@ -85,8 +85,8 @@ Lộ trình triển khai dự án được phân bổ bám sát kế hoạch th�
   * Triển khai hoàn chỉnh các dịch vụ trên AWS Region `ap-southeast-1`: DynamoDB, Cognito, Lambda (`DriverEventWriter` & `DriverEventReader`), API Gateway, S3 (private), CloudFront (OAC), CloudWatch, IAM, CloudTrail và AWS Budgets.
   * Hoàn thiện cơ chế **Local Event Buffer & Retry (5 giây)**, tinh chỉnh ngưỡng của **`DriverStateEngine`** và đánh giá thêm độ ổn định của nhánh thử nghiệm **Gaze Direction**.
   * Kiểm thử độ chính xác nhận diện trong nhiều điều kiện ánh sáng, góc quay khác nhau và kiểm thử đồng bộ dữ liệu khi ngắt kết nối Internet.
-* **Giai đoạn 4 – Tổng hợp báo cáo & Demo bảo vệ dự án (Tuần 11 | 30/11/2026):**
-  * Hoàn thiện tài liệu dự án trên trang báo cáo Hugo (GitHub Pages), chạy demo trực tiếp luồng dữ liệu từ Edge lên Cloud và dọn dẹp tài nguyên AWS sau khi hoàn thành.
+* **Giai đoạn 4 – Tổng hợp báo cáo & Demo dự án (Tuần 11 | 30/11/2026):**
+  * Hoàn thiện tài liệu dự án trên trang báo cáo, chạy demo trực tiếp luồng dữ liệu từ Edge lên Cloud và dọn dẹp tài nguyên AWS sau khi hoàn thành.
 
 ---
 
