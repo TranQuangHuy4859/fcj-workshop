@@ -25,7 +25,7 @@ run_backend.bat
    - Khởi chạy **Uvicorn ASGI Server**, sử dụng ứng dụng `backend.app.main:app` tại địa chỉ `http://127.0.0.1:8000`.
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/02-fastapi-backend.png" alt="Khởi chạy FastAPI AI Backend trên CMD" style="width: 90%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/02-fastapi-backend.png" alt="Khởi chạy FastAPI AI Backend trên CMD" style="width: 90%; max-width: 1200px; border-radius: 8px;">
   <p><em>Hình 2 - Giao diện CMD xác nhận MobileNetV3-Small, MediaPipe Face Landmarker và các tiến trình đồng bộ nền đã được khởi chạy thành công trên cổng 8000.</em></p>
 </div>
 
@@ -56,7 +56,7 @@ Mở trình duyệt và truy cập trang tài liệu OpenAPI tương tác tại 
 `http://127.0.0.1:8000/docs`
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="/fcj-workshop-template/images/03-fastapi-swagger-ui.png" alt="FastAPI Swagger UI trên cổng 8000" style="width: 90%; max-width: 1200px; border-radius: 8px;">
+  <img src="/fcj-workshop/images/03-fastapi-swagger-ui.png" alt="FastAPI Swagger UI trên cổng 8000" style="width: 90%; max-width: 1200px; border-radius: 8px;">
   <p><em>Hình 3 - Giao diện FastAPI Swagger UI hiển thị các Local REST API Endpoint của Luồng 1.</em></p>
 </div>
 
